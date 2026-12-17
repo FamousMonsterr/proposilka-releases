@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПроПосылка Сборка — несколько заказов за один проход</title>
+<meta name="description" content="Приложение для сборщика: 2–3 заказа в тележку, товары по отделам магазина, каждый заказ строго легче 20 кг.">
+<style>
+  :root {
+    --ink: #14221f;
+    --muted: #5e6e6a;
+    --paper: #f4f1ea;
+    --card: #fffdf8;
+    --line: #e4ddd0;
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --orange: #ea580c;
+    --blue: #2563eb;
+    --green: #15803d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 420px at 100% -10%, #d7efe9 0%, transparent 55%),
+      var(--paper);
+    line-height: 1.5;
+  }
+  a { color: var(--brand-dark); }
+  header, main, footer { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; gap: 10px; align-items: center; font-weight: 700; letter-spacing: -0.02em; }
+  .mark { width: 36px; height: 36px; }
+  .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; padding: 12px 0 28px; }
+  h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 14px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 22px; max-width: 38rem; }
+  .download {
+    display: inline-block; background: var(--brand); color: white; text-decoration: none;
+    font-weight: 700; font-size: 18px; padding: 14px 22px; border-radius: 14px;
+  }
+  .download:hover { background: var(--brand-dark); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px;
+  }
+  .cart { position: relative; height: 230px; }
+  .basket {
+    position: absolute; left: 18px; right: 28px; bottom: 28px; height: 92px;
+    border: 3px solid #243431; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;
+    border-top: 0;
+  }
+  .wheel { position: absolute; bottom: 8px; width: 22px; height: 22px; border: 3px solid #243431; border-radius: 50%; background: var(--paper); }
+  .wheel.a { left: 48px; } .wheel.b { right: 54px; }
+  .handle { position: absolute; right: 10px; bottom: 108px; width: 46px; height: 78px; border: 3px solid #243431; border-left: 0; border-radius: 0 18px 18px 0; }
+  .box { position: absolute; border-radius: 8px; color: white; font-size: 13px; font-weight: 700; display: flex; align-items: flex-end; padding: 8px; }
+  .lower { width: 150px; height: 74px; left: 118px; bottom: 46px; background: var(--blue); }
+  .upper { width: 150px; height: 74px; left: 28px; bottom: 112px; background: var(--orange); }
+  .front { width: 72px; height: 58px; left: 40px; bottom: 46px; background: var(--green); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  section { padding: 10px 0 28px; }
+  h2 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 14px; }
+  .steps, .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 18px; }
+  .num { color: var(--brand); font-weight: 800; font-size: 13px; letter-spacing: 0.08em; }
+  .card h3 { margin: 6px 0; font-size: 18px; }
+  .card p, .rules p { margin: 0; color: var(--muted); }
+  .rules strong { display: block; color: var(--ink); font-size: 20px; margin-bottom: 4px; }
+  footer { color: var(--muted); font-size: 14px; padding: 10px 0 36px; }
+  @media (max-width: 800px) {
+    .hero, .steps, .rules { grid-template-columns: 1fr; }
+    .cart { height: 210px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="14" fill="#0f766e"/>
+      <path fill="#fff" d="M24 10l14 7v14L24 38 10 31V17z"/>
+      <path fill="#0f766e" d="M24 13.2l10.6 5.3L24 23.8 13.4 18.5z"/>
+      <path fill="#ea580c" d="M18 16.2l10.4 5.2v4.2l-2.8 1.4v-4.2L15.2 17.6z"/>
+    </svg>
+    ПроПосылка Сборка
+  </div>
+  <a href="#download">Скачать</a>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Три заказа.<br>Один проход по магазину.</h1>
+      <p class="lead">Сборщик больше не обходит зал отдельно на каждый список. Приложение кладёт 2–3 заказа в одну тележку и собирает общий маршрут по отделам: овощи сразу на все заказы, потом сыр, потом бакалея.</p>
+      <p id="download"><a class="download" href="proposilka.apk">Скачать APK для Android</a></p>
+      <p class="meta">Версия 1.0.2 · 0.1 МБ · Android 6 и новее<br>SHA-256: a3a3cf4203be94fcd46af921ead05a824fc6719bb86b65e89c7d9cfb6d3fe8ac</p>
+    </div>
+    <div class="panel">
+      <div class="cart" aria-hidden="true">
+        <div class="handle"></div>
+        <div class="basket"></div>
+        <div class="box upper">Верх · консоль</div>
+        <div class="box front">Перед</div>
+        <div class="box lower">Низ</div>
+        <div class="wheel a"></div>
+        <div class="wheel b"></div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#2563eb"></i>Нижний ящик 60×40×30</span>
+        <span><i class="dot" style="background:#ea580c"></i>Верхний, на ручке</span>
+        <span><i class="dot" style="background:#15803d"></i>Перед корзины</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Как проходит смена</h2>
+    <div class="steps">
+      <article class="card"><div class="num">01</div><h3>Списки из сообщения</h3><p>Работодатель или сборщик вставляет заказ текстом. Строки сопоставляются с каталогом сайта, вес и цена подставляются сами.</p></article>
+      <article class="card"><div class="num">02</div><h3>Тележка на 2–3 заказа</h3><p>Тяжёлый заказ — в нижний ящик, следующий — на консоль ручки, компактный третий — вперёд. Четвёртый программа не предложит.</p></article>
+      <article class="card"><div class="num">03</div><h3>Один маршрут по отделам</h3><p>На экране отдел, товар и сколько штук положить в каждый цветной ящик. В конце заказы закрываются, смена короче в два-три раза.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Правила, которые нельзя обойти</h2>
+    <div class="rules">
+      <article class="card"><strong>Строго до 20 кг</strong><p>Один заказ — одна посылка. Тяжелее 20 кг программа предлагает разбить, а не «утрамбовать».</p></article>
+      <article class="card"><strong>От 5 000 ₽</strong><p>Так выглядит стандартный ящик. Меньшая сумма не запрещена, но сборщик видит, что заказ нестандартный.</p></article>
+      <article class="card"><strong>80–90%, не 100</strong><p>Вес проходит чаще, чем объём. Если коробка воздуха не влезает в 60×40×30, будет предупреждение, а не тихий «влезет».</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Что приложение запоминает</h2>
+    <article class="card">
+      <p>Приложение запоминает, как им пользуются, чтобы убрать лишние нажатия и поймать подвисания. Собираем только это: какие экраны открыты и как долго, нажатия и паузы между ними, повторяющиеся цепочки нажатий, подвисания и зависания. Данные со всех телефонов команды уходят пачками. Тексты заказов, имена, PIN и пароли не отправляются.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Две роли и живой каталог</h2>
+    <div class="steps">
+      <article class="card"><h3>Работодатель</h3><p>Заводит сборщиков, раздаёт код подключения, смотрит месяц: суммы, вес и матрицу «товар × заказы». Выгрузка в CSV открывается в Excel.</p></article>
+      <article class="card"><h3>Сборщик</h3><p>Вход по PIN. Крупные кнопки, без лишних экранов. Телефон может быть слабым: в приложении нет чужих библиотек, оно весит меньше пары мегабайт.</p></article>
+      <article class="card"><h3>Каталог с сайта</h3><p>Товары, цены и вес с <a href="https://пропосылка.рф/">пропосылка.рф</a>. Снимок лежит в телефоне, обновление приходит само. Таблица: <a href="catalog.csv">CSV</a>, <a href="catalog.xlsx">Excel</a>.</p></article>
+    </div>
+  </section>
+</main>
+<footer>
+  ПроПосылка Сборка 1.0.2. Данные команды уходят только в ваш приватный репозиторий, не в это приложение и не на эту страницу.
+  Исходный код отдельно, эта страница — только загрузка.
+</footer>
+</body>
+</html>
