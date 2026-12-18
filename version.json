@@ -1,0 +1,13 @@
+{
+  "versionCode": 54,
+  "versionName": "0.4.4-pre-alpha",
+  "critical": false,
+  "sha256": "a7d83fe4259d371b5d43ac7a4e3225717b40670f0ff7cefe2c1ca1806cf6ad15",
+  "notes": {
+    "new": [],
+    "improved": [],
+    "fixed": [
+      "Low-severity findings from the v0.4.2 QA pass"
+    ]
+  }
+}
