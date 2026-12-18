@@ -1,13 +1,13 @@
 {
-  "versionCode": 54,
-  "versionName": "0.4.4-pre-alpha",
+  "versionCode": 55,
+  "versionName": "0.5.0-pre-alpha",
   "critical": false,
-  "sha256": "a7d83fe4259d371b5d43ac7a4e3225717b40670f0ff7cefe2c1ca1806cf6ad15",
+  "sha256": "46b87c98bc46e97ca12f218392a3e775bf471ff394409dba99261dfa4e9b04c0",
   "notes": {
     "new": [],
-    "improved": [],
-    "fixed": [
-      "Low-severity findings from the v0.4.2 QA pass"
-    ]
+    "improved": [
+      "Фаза 2a: распределение заказов (смена, предложения, режимы раздачи)"
+    ],
+    "fixed": []
   }
 }
