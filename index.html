@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ПроПосылка Сборка — три заказа за один проход по магазину</title>
-<meta name="description" content="Приложение для сборщиков посылок: 2–3 заказа в одной тележке, общий маршрут по отделам, каждый заказ легче 20 кг. Пре-альфа для Android 6+.">
+<meta name="description" content="Приложение для сборки передач в СИЗО и колонии. До трёх заказов за один проход по магазину. 10 заказов в месяц бесплатно.">
 <meta name="theme-color" content="#0A6EA8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319AAEA'/%3E%3Crect x='7' y='10' width='18' height='16' rx='2' fill='%23E9B872' stroke='%23121A22' stroke-width='1.6'/%3E%3Crect x='14' y='10' width='4' height='5' fill='%230F8FD1'/%3E%3Ccircle cx='13' cy='18' r='1.4' fill='%23121A22'/%3E%3Ccircle cx='19' cy='18' r='1.4' fill='%23121A22'/%3E%3C/svg%3E">
 <style>
@@ -53,12 +53,8 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 @keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 @keyframes dash{to{stroke-dashoffset:-28}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
-section{padding:54px 0 8px}
+section{padding:44px 0 0}
 .sub{color:var(--muted);font-size:18px;max-width:42rem;margin-bottom:22px}
-.note{background:#FFF7E6;border:1px solid #F6D58B;border-radius:20px;padding:20px 22px;margin-top:-26px;position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:16px;box-shadow:0 8px 24px rgba(10,110,168,.08)}
-.note .badge{justify-self:start;background:#F5A623;color:#fff;font-weight:900;border-radius:12px;padding:6px 10px;height:max-content;font-size:14px}
-.note ul{margin:8px 0 6px;padding-left:20px}
-.note li{margin:2px 0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 20px}
 .card p{color:var(--ink2)}
@@ -78,26 +74,20 @@ section{padding:54px 0 8px}
 .plan .what{font-weight:800}
 .plan p{color:var(--ink2)}
 .fine{color:var(--muted);font-size:14px;margin-top:14px}
-.dev{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:26px;padding:26px}
-.dev .mic{width:84px;height:84px;border-radius:50%;background:var(--press);display:grid;place-items:center;position:relative}
-.dev .mic:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid rgba(25,170,234,.45);animation:ring 1.8s ease-out infinite}
-@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
-.dev .mic svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
-.dev .soon{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:99px;margin-bottom:8px}
-.dev p{color:#C9D4DF}
-.say{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.say span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;font-weight:700}
 .data{display:flex;gap:16px;align-items:flex-start}
 .data p{color:var(--ink2);max-width:54rem}
 .cta{margin:54px 0 0;background:linear-gradient(135deg,var(--sky),var(--deep));color:#fff;border-radius:26px;padding:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta p{color:#EAF6FD}
 footer{color:var(--muted);font-size:14px;padding:26px 0 40px}
 footer code{font-size:12px;word-break:break-all}
-.grid.g3{grid-template-columns:repeat(3,1fr)}
+.grid.g2{grid-template-columns:repeat(2,1fr);margin-top:18px}
+summary{cursor:pointer;color:var(--deep);font-weight:700;padding:6px 0}
+details p{margin-top:10px}
+.plans{margin-top:26px}
 .data p+p{margin-top:10px}
-@media (max-width:900px){.grid,.grid.g3{grid-template-columns:repeat(2,1fr)}.plans,.steps{grid-template-columns:1fr}}
-@media (max-width:720px){.hero{grid-template-columns:1fr;padding-bottom:44px}.stage{height:270px}.mascot{width:220px;margin-left:-110px}nav .links{display:none}.dev{grid-template-columns:1fr}.note{grid-template-columns:1fr}}
-@media (max-width:480px){.grid,.grid.g3{grid-template-columns:1fr}}
+@media (max-width:900px){.grid,.grid.g2{grid-template-columns:repeat(2,1fr)}.plans,.steps{grid-template-columns:1fr}}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding-bottom:44px}.stage{height:270px}.mascot{width:220px;margin-left:-110px}nav .links{display:none}}
+@media (max-width:480px){.grid,.grid.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -106,19 +96,19 @@ footer code{font-size:12px;word-break:break-all}
     <nav>
       <a class="logo" href="#">
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><rect x="7" y="10" width="18" height="16" rx="2" fill="#E9B872" stroke="#121A22" stroke-width="1.6"/><rect x="14" y="10" width="4" height="5" fill="#0F8FD1"/><circle cx="13" cy="18" r="1.4" fill="#121A22"/><circle cx="19" cy="18" r="1.4" fill="#121A22"/><path d="M13.5 21.5q2.5 2 5 0" stroke="#121A22" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
-        ПроПосылка Сборка <span class="tag">пре-альфа</span>
+        ПроПосылка Сборка <span class="tag">бета</span>
       </a>
-      <div class="links"><a href="#picker">Сборщику</a><a href="#employer">Работодателю</a><a href="#plans">Тарифы</a></div>
+      <div class="links"><a href="#employer">Возможности</a><a href="#plans">Тарифы</a></div>
     </nav>
     <div class="hero">
       <div>
         <h1>Три заказа за один проход по магазину</h1>
-        <p class="lead">Приложение для сборщиков посылок. Кладёте в тележку два-три заказа, идёте одним маршрутом по отделам, а телефон подсказывает, сколько штук и в какой ящик положить.</p>
+        <p class="lead">Приложение для сборки передач в СИЗО и колонии. Сборщик кладёт в тележку два-три заказа и обходит магазин один раз.</p>
         <div class="btns">
           <a class="btn main" href="proposilka.apk" id="download">Скачать для Android</a>
           <a class="btn ghost" href="#plans">Тарифы</a>
         </div>
-        <p class="meta">Версия 0.5.1-pre-alpha · 196 КБ · Android 6 и новее · 10 заказов в месяц бесплатно</p>
+        <p class="meta"><b>10 заказов в месяц бесплатно.</b> Для Android 6 и новее, 196 КБ</p>
       </div>
       <div class="stage" aria-hidden="true">
         <span class="chip c1">Низ ×2</span>
@@ -151,69 +141,32 @@ footer code{font-size:12px;word-break:break-all}
 </div>
 
 <main class="wrap">
-  <div class="note">
-    <span class="badge">Пре-альфа</span>
-    <div>
-      <h3>Мы ещё выбираем, как приложение будет работать в магазине</h3>
-      <p>Тележки, маршрут, лига, синхронизация телефонов и сверка чека уже работают, а сценарий выбираем из трёх вариантов:</p>
-      <ul>
-        <li>работодатель оплачивает заказы и выдаёт их сборщикам;</li>
-        <li>сборщики сами берут заказы;</li>
-        <li>сборщики сами отмечают, что положить в ящик, а потом — голосом.</li>
-      </ul>
-      <p>Поэтому экраны и правила могут меняться от версии к версии.</p>
-    </div>
-  </div>
-
-  <section id="picker">
-    <h2>Сборщику: меньше ходить, больше успевать</h2>
-    <p class="sub">Вместо трёх обходов зала — один. Приложение помнит, что и куда положить, а вы просто идёте по отделам.</p>
-    <div class="grid">
-      <article class="card"><div class="ico i1"><svg viewBox="0 0 24 24"><path d="M4 18c3 0 3-12 8-12s5 12 8 12"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/></svg></div><h3>Один маршрут на все заказы</h3><p>Овощи сразу на три заказа, потом сыр, потом бакалея. Не нужно возвращаться в отдел за каждым списком.</p></article>
-      <article class="card"><div class="ico i2"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="9" height="7" rx="1.5"/><rect x="12" y="5" width="9" height="7" rx="1.5"/><path d="M15 15h5"/></svg></div><h3>Цвет ящика у каждой позиции</h3><p>Синий — нижний ящик, оранжевый — верхний, зелёный — перед корзины. Видно, куда класть, без сверки со списком.</p></article>
-      <article class="card"><div class="ico i3"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></div><h3>Лига и значки</h3><p>Очки за каждую позицию, недельная лига и 12 значков. Бонус за темп — только при точности от 98&nbsp;%, так что спешить незачем.</p></article>
-      <article class="card"><div class="ico i4"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Идёт на старом телефоне</h3><p>Приложение весит 196 КБ, кнопки крупные, лишних экранов нет. Хватит телефона на Android 6.</p></article>
-    </div>
-  </section>
-
   <section id="employer">
-    <h2>Работодателю: больше заказов с той же командой</h2>
-    <p class="sub">Сборщик за одну смену закрывает больше заказов, а вы видите, что каждая посылка соответствует правилам.</p>
-    <div class="grid g3">
-      <article class="card"><div class="ico i1"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div><h3>2–3 заказа в тележке</h3><p>Приложение раскладывает заказы по ящикам и строит общий маршрут. Четвёртый заказ в тележку не попадёт.</p></article>
-      <article class="card"><div class="ico i4"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Правила посылки под контролем</h3><p>Каждый заказ строго легче 20 кг, стандартный — от 5&nbsp;000&nbsp;₽. Перевес и нестандарт видны до выхода в зал.</p></article>
-      <article class="card"><div class="ico i2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 6.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg></div><h3>Команда за пять минут</h3><p>Добавьте сборщика, и приложение подготовит код подключения для мессенджера. Сборщик входит по PIN.</p></article>
-      <article class="card"><div class="ico i3"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Отчёт за месяц</h3><p>Суммы, вес, сборщики и таблица «товар × заказы». Выгрузка в Excel с оформлением и в CSV. Позиции «нет в наличии» отмечены отдельно и в итоги не входят.</p></article>
-      <article class="card"><div class="ico i1"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="7" height="13" rx="1.5"/><rect x="15" y="5" width="7" height="13" rx="1.5"/><path d="M10.5 9h3l-1.2-1.2M13.5 14h-3l1.2 1.2"/></svg></div><h3>Все телефоны в курсе</h3><p>Новые заказы, отметки «нет в наличии» и завершённые сборки сами появляются на телефонах команды, даже в разных сетях. Данные идут зашифрованными.</p></article>
-      <article class="card"><div class="ico i4"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Сверка чека с заказом</h3><p>Сборщик сканирует QR-код чека, приложение показывает, чего не хватает, что лишнее и где другое количество. Список покупок приходит из ФНС после одного входа работодателя.</p></article>
-    </div>
-    <div class="steps">
-      <div class="step"><p><b>Скачайте приложение</b> и создайте аккаунт работодателя.</p></div>
-      <div class="step"><p><b>Добавьте сборщиков</b> и отправьте каждому код подключения.</p></div>
-      <div class="step"><p><b>Заведите заказы:</b> вставьте список из сообщения. Если у команды есть каталог, цена и вес подставятся сами.</p></div>
+    <h2>Больше заказов с той же командой</h2>
+    <div class="grid g2">
+      <article class="card"><div class="ico i1"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div><h3>Один маршрут на все заказы</h3><p>Овощи сразу на три заказа, потом сыр, потом бакалея. Телефон показывает, сколько взять и в какой ящик положить.</p></article>
+      <article class="card"><div class="ico i4"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Каждая посылка легче 20&nbsp;кг</h3><p>Перевес видно до выхода в магазин.</p></article>
+      <article class="card"><div class="ico i3"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Видно, что собрано</h3><p>Готовые заказы, чего не было в наличии и отчёт за месяц в Excel.</p></article>
+      <article class="card"><div class="ico i4"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Чек сверяется с заказом</h3><p>Сборщик сканирует QR-код чека, приложение показывает, чего не хватает и что лишнее.</p></article>
     </div>
   </section>
 
   <section id="plans">
     <h2>Тарифы</h2>
-    <p class="sub">Платите за заказы, а не за число сборщиков и телефонов.</p>
     <div class="plans">
-      <div class="plan"><span class="name">Старт</span><span class="price">0 ₽</span><span class="what">10 заказов в месяц</span><p>Чтобы попробовать на своей команде.</p></div>
-      <div class="plan"><span class="name">По заказам</span><span class="price">150 ₽ <small>за заказ</small></span><span class="what">после 10 бесплатных</span><p>Когда заказов немного или поток неровный.</p></div>
-      <div class="plan best"><span class="name">Безлимит</span><span class="price">5 000 ₽</span><span class="what">30 календарных дней без ограничений</span><p>Выгоднее оплаты по заказам, если за месяц их больше 43.</p></div>
+      <div class="plan"><span class="name">Старт</span><span class="price">0 ₽</span><span class="what">10 заказов в месяц</span></div>
+      <div class="plan"><span class="name">По заказам</span><span class="price">150 ₽ <small>за заказ</small></span><span class="what">после 10 бесплатных</span></div>
+      <div class="plan best"><span class="name">Безлимит</span><span class="price">5 000 ₽</span><span class="what">30 календарных дней без ограничений</span><p>Выгодно, если заказов больше 43 в месяц.</p></div>
     </div>
-    <p class="fine">В пре-альфе ограничение по числу заказов в приложении ещё не включено.</p>
+    <p class="fine">Сборщиков и телефонов может быть сколько угодно. В бете ограничение по числу заказов ещё не включено.</p>
   </section>
 
   <section>
-    <div class="dev">
-      <div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-      <div>
-        <span class="soon">В разработке</span>
-        <h2>Отметки голосом</h2>
-        <p>Руки заняты тележкой — отмечайте голосом. Сказали «собрал», и позиция отмечена. Спросили «что осталось?» — приложение прочитает чек-лист отдела. «Передал заказ» — и заказ закрыт. В текущей версии этого режима нет.</p>
-        <div class="say"><span>«Собрал»</span><span>«Следующий отдел»</span><span>«Что осталось?»</span><span>«Передал заказ»</span></div>
-      </div>
+    <h2>Как начать</h2>
+    <div class="steps">
+      <div class="step"><p><b>Скачайте приложение.</b> Телефон попросит разрешить установку, потому что оно не из магазина приложений.</p></div>
+      <div class="step"><p><b>Создайте аккаунт работодателя</b> и отправьте сборщику код подключения.</p></div>
+      <div class="step"><p><b>Вставьте список из сообщения.</b> Приложение разложит его по отделам.</p></div>
     </div>
   </section>
 
@@ -222,25 +175,30 @@ footer code{font-size:12px;word-break:break-all}
       <div class="ico i1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
       <div>
         <h3>Какие данные уходят</h3>
+        <details>
+        <summary>Статистика, синхронизация, приём заказов и чеки</summary>
         <p>Собираем, как пользуются сборкой: какие экраны открыты и как долго, нажатия и паузы между ними, повторяющиеся цепочки нажатий, подвисания и зависания, сколько приложение было на экране. В пачке ещё роль — работодатель или сборщик — и случайный номер установки, который используется только для статистики. В эти пачки не входят тексты заказов, имена клиентов, PIN и пароли. Модель телефона и версия приложения в них тоже не входят. Пачки уходят на сервер ПроПосылки, чтобы убрать лишние нажатия и поймать подвисания. Токен GitHub в телефон не вводится. Отправка включена сразу; выключить её можно в настройках: «Отправлять статистику использования».</p>
         <p>Лига — отдельно. Телефоны команды отправляют результаты сборок: логин и имя сборщика, число позиций, поправки, число заказов и время. Их видит своя команда. Тексты заказов, PIN и пароли в лигу не входят.</p>
         <p>Синхронизация — тоже отдельно. Заказы, отметки и статусы сборок идут между телефонами команды и кабинетом работодателя в браузере через сервер ПроПосылки в зашифрованном виде. Ключ есть только у телефонов команды и у кабинета, который работодатель подключил ссылкой со своего телефона, сервер прочитать их не может. Для кабинета сервер хранит зашифрованным и список сборщиков: логин, имя и может ли сборщик входить. Ключ в браузере стирает кнопка «Выйти», а отключить кабинет можно на телефоне работодателя.</p>
         <p>Приём заказов из других систем включает работодатель в кабинете. Заказ с сайта, из формы или CRM приходит на сервер ПроПосылки открытым, вместе с фамилией получателя. Сервер разбирает его в момент приёма, сразу шифрует ключом команды и в открытом виде не хранит. Номер заказа в той системе хранится только как отпечаток 90 дней, чтобы не создать заказ дважды. Остальные поля, например телефон и адрес, в заказ не попадают, если работодатель сам не вписал их в название заказа.</p>
         <p>Раздачу заказов сборщикам тоже включает работодатель в кабинете. Тогда сервер ведёт служебную карточку каждого заказа: кому он предложен или назначен (логин сборщика), состояние, число позиций и время. Ещё сервер знает, кто из сборщиков на смене и когда телефон последний раз выходил на связь. Названий, фамилий и товаров в карточке нет. Закрытые карточки удаляются через сутки.</p>
         <p>Проверка чеков включается, только если работодатель войдёт в ФНС. Номер телефона и код из SMS уходят через сервер ПроПосылки в ФНС. Сервер хранит вход зашифрованным и показывает только две последние цифры номера. Строку из QR-кода чека сервер передаёт в ФНС и возвращает список покупок на телефон, у себя её не хранит.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <div class="cta">
-    <div><h2>Попробуйте на ближайшей смене</h2><p>10 заказов в месяц бесплатно. Установка — одним файлом.</p></div>
+    <div><h2>Попробуйте на ближайшей смене</h2><p>Первые 10 заказов в месяц бесплатно.</p></div>
     <a class="btn main" href="proposilka.apk">Скачать APK · 196 КБ</a>
   </div>
 </main>
 
 <footer class="wrap">
-  ПроПосылка Сборка 0.5.1-pre-alpha · пре-альфа<br>
-  SHA-256 файла: <code>075e7b2c159b4bed50e8b2dce7f2113813026383d5f798e149e913633d8abdb0</code>
+  ПроПосылка Сборка 0.5.2-beta<br>
+  Бета: экраны и правила ещё могут меняться.<br>
+  SHA-256 файла: <code>f6b20165ecb940823973133eae2a23a0d642fc2bc01b6a218a418869c63e9ff0</code>
 </footer>
+<script>if(location.hash==="#data")document.querySelector("#data details").open=true</script>
 </body>
 </html>
