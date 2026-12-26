@@ -1,13 +1,14 @@
 {
-  "versionCode": 62,
-  "versionName": "0.5.7-beta",
+  "versionCode": 64,
+  "versionName": "0.5.9-beta",
   "critical": false,
-  "sha256": "3db90bbffbfcff6471a43a9d584a57aa60072821a17b853c47c462fa6d1a2a53",
+  "sha256": "dfce3ba22f944cac9aca4200f522192345f4263c17ae693c14908c7981344ff7",
   "notes": {
     "new": [],
-    "improved": [
-      "Сборщик подключается по ссылке или заявке"
-    ],
-    "fixed": []
+    "improved": [],
+    "fixed": [
+      "Приложения по QA 0.5.2-beta",
+      "Время начала чтения сайта в кабинете: в течение суток, без обещанного часа"
+    ]
   }
 }
