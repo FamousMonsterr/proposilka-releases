@@ -1,12 +1,12 @@
 {
-  "versionCode": 59,
-  "versionName": "0.5.4-beta",
+  "versionCode": 60,
+  "versionName": "0.5.5-beta",
   "critical": false,
-  "sha256": "ecf5e21a403cc4f770bf8a47155ba55d7dbde31be88aa5b4ff1901d03a840729",
+  "sha256": "890a05fe4eb2bf0576869d00bb940301a124b7ebf569077082bf52c230165fc6",
   "notes": {
     "new": [],
     "improved": [
-      "Каталог со своего сайта: работодатель подключает его ссылкой в кабинете"
+      "Цены каталога с пробелом тысяч, названия без сущностей и пустой catalog.json"
     ],
     "fixed": []
   }
