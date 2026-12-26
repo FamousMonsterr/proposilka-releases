@@ -1,13 +1,11 @@
 {
-  "versionCode": 66,
-  "versionName": "0.5.11-beta",
+  "versionCode": 67,
+  "versionName": "0.5.12-beta",
   "critical": false,
-  "sha256": "b0aea8ee1a3ab0b8a88b8e09a3242799fd16f8ff1d60db9758b735bb6866f342",
+  "sha256": "50a290345d4f85eb1f39df997ea4f514f4bba3fa533273bd01b54c895a199097",
   "notes": {
     "new": [],
-    "improved": [
-      "Заявка «Подключите мой сайт», если каталог не прочитался"
-    ],
+    "improved": [],
     "fixed": []
   }
 }
