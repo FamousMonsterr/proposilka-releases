@@ -64,28 +64,26 @@ section{padding:44px 0 0}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;counter-reset:s}
 .step{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:18px;padding:16px}
 .step:before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--press);color:#fff;font-weight:900;display:grid;place-items:center}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:stretch}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch;margin-top:14px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px}
 .plan.best{border:2px solid var(--press);box-shadow:0 10px 28px rgba(15,143,209,.15);position:relative}
-.plan.best:before{content:"Выгодно при потоке";position:absolute;top:-13px;left:20px;background:var(--press);color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px}
 .plan .name{font-weight:800;color:var(--muted);text-transform:uppercase;font-size:13px;letter-spacing:.06em}
 .price{font-size:40px;font-weight:900;letter-spacing:-.03em}
 .price small{font-size:17px;font-weight:700;color:var(--muted);letter-spacing:0}
 .plan .what{font-weight:800}
+.plan .save{align-self:flex-start;font-size:13px;font-weight:800;color:var(--deep);background:var(--soft);padding:3px 10px;border-radius:99px}
 .plan p{color:var(--ink2)}
+.slim{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px 18px;font-weight:700}
+#plans h3{margin:22px 0 0}
 .fine{color:var(--muted);font-size:14px;margin-top:14px}
-.data{display:flex;gap:16px;align-items:flex-start}
-.data p{color:var(--ink2);max-width:54rem}
 .cta{margin:54px 0 0;background:linear-gradient(135deg,var(--sky),var(--deep));color:#fff;border-radius:26px;padding:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta p{color:#EAF6FD}
 footer{color:var(--muted);font-size:14px;padding:26px 0 40px}
 footer code{font-size:12px;word-break:break-all}
 .grid.g2{grid-template-columns:repeat(2,1fr);margin-top:18px}
-summary{cursor:pointer;color:var(--deep);font-weight:700;padding:6px 0}
-details p{margin-top:10px}
 .plans{margin-top:26px}
-.data p+p{margin-top:10px}
-@media (max-width:900px){.grid,.grid.g2{grid-template-columns:repeat(2,1fr)}.plans,.steps{grid-template-columns:1fr}}
+@media (max-width:900px){.grid,.grid.g2{grid-template-columns:repeat(2,1fr)}.plans,.packs,.steps{grid-template-columns:1fr}}
 @media (max-width:720px){.hero{grid-template-columns:1fr;padding-bottom:44px}.stage{height:270px}.mascot{width:220px;margin-left:-110px}nav .links{display:none}}
 @media (max-width:480px){.grid,.grid.g2{grid-template-columns:1fr}}
 </style>
@@ -108,7 +106,7 @@ details p{margin-top:10px}
           <a class="btn main" href="proposilka.apk" id="download">Скачать для Android</a>
           <a class="btn ghost" href="#plans">Тарифы</a>
         </div>
-        <p class="meta"><b>10 заказов в месяц бесплатно.</b> Для Android 6 и новее, 196 КБ</p>
+        <p class="meta"><b>10 заказов в месяц бесплатно.</b> Для Android 6 и новее, 199 КБ</p>
       </div>
       <div class="stage" aria-hidden="true">
         <span class="chip c1">Низ ×2</span>
@@ -156,9 +154,15 @@ details p{margin-top:10px}
     <div class="plans">
       <div class="plan"><span class="name">Старт</span><span class="price">0 ₽</span><span class="what">10 заказов в месяц</span></div>
       <div class="plan"><span class="name">По заказам</span><span class="price">150 ₽ <small>за заказ</small></span><span class="what">после 10 бесплатных</span></div>
-      <div class="plan best"><span class="name">Безлимит</span><span class="price">5 000 ₽</span><span class="what">30 календарных дней без ограничений</span><p>Выгодно, если заказов больше 43 в месяц.</p></div>
     </div>
-    <p class="fine">Сборщиков и телефонов может быть сколько угодно. В бете ограничение по числу заказов ещё не включено.</p>
+    <h3>Пакеты на 30 дней</h3>
+    <div class="packs">
+      <div class="plan"><span class="name">45 заказов</span><span class="price">5 000 ₽</span><span class="what">≈ 111 ₽ за заказ</span><span class="save">выгода 25%</span></div>
+      <div class="plan best"><span class="name">95 заказов</span><span class="price">10 000 ₽</span><span class="what">≈ 105 ₽ за заказ</span><span class="save">выгода 30%</span></div>
+      <div class="plan"><span class="name">155 заказов</span><span class="price">15 000 ₽</span><span class="what">≈ 97 ₽ за заказ</span><span class="save">выгода 35%</span></div>
+    </div>
+    <p class="slim">Больше 200 заказов в месяц? Скидка 50% по заявке из приложения.</p>
+    <p class="fine">Пакет действует 30 календарных дней сверх 10 бесплатных. Заказы сверх пакета — 150 ₽ или новый пакет. Сборщиков и телефонов может быть сколько угодно. В бете ограничение по числу заказов ещё не включено.</p>
   </section>
 
   <section>
@@ -166,39 +170,22 @@ details p{margin-top:10px}
     <div class="steps">
       <div class="step"><p><b>Скачайте приложение.</b> Телефон попросит разрешить установку, потому что оно не из магазина приложений.</p></div>
       <div class="step"><p><b>Создайте аккаунт работодателя</b> и отправьте сборщику код подключения.</p></div>
-      <div class="step"><p><b>Вставьте список из сообщения.</b> Приложение разложит его по отделам.</p></div>
-    </div>
-  </section>
-
-  <section id="data">
-    <div class="data">
-      <div class="ico i1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
-      <div>
-        <h3>Какие данные уходят</h3>
-        <details>
-        <summary>Статистика, синхронизация, приём заказов и чеки</summary>
-        <p>Собираем, как пользуются сборкой: какие экраны открыты и как долго, нажатия и паузы между ними, повторяющиеся цепочки нажатий, подвисания и зависания, сколько приложение было на экране. В пачке ещё роль — работодатель или сборщик — и случайный номер установки, который используется только для статистики. В эти пачки не входят тексты заказов, имена клиентов, PIN и пароли. Модель телефона и версия приложения в них тоже не входят. Пачки уходят на сервер ПроПосылки, чтобы убрать лишние нажатия и поймать подвисания. Токен GitHub в телефон не вводится. Отправка включена сразу; выключить её можно в настройках: «Отправлять статистику использования».</p>
-        <p>Лига — отдельно. Телефоны команды отправляют результаты сборок: логин и имя сборщика, число позиций, поправки, число заказов и время. Их видит своя команда. Тексты заказов, PIN и пароли в лигу не входят.</p>
-        <p>Синхронизация — тоже отдельно. Заказы, отметки и статусы сборок идут между телефонами команды и кабинетом работодателя в браузере через сервер ПроПосылки в зашифрованном виде. Ключ есть только у телефонов команды и у кабинета, который работодатель подключил ссылкой со своего телефона, сервер прочитать их не может. Для кабинета сервер хранит зашифрованным и список сборщиков: логин, имя и может ли сборщик входить. Ключ в браузере стирает кнопка «Выйти», а отключить кабинет можно на телефоне работодателя.</p>
-        <p>Приём заказов из других систем включает работодатель в кабинете. Заказ с сайта, из формы или CRM приходит на сервер ПроПосылки открытым, вместе с фамилией получателя. Сервер разбирает его в момент приёма, сразу шифрует ключом команды и в открытом виде не хранит. Номер заказа в той системе хранится только как отпечаток 90 дней, чтобы не создать заказ дважды. Остальные поля, например телефон и адрес, в заказ не попадают, если работодатель сам не вписал их в название заказа.</p>
-        <p>Раздачу заказов сборщикам тоже включает работодатель в кабинете. Тогда сервер ведёт служебную карточку каждого заказа: кому он предложен или назначен (логин сборщика), состояние, число позиций и время. Ещё сервер знает, кто из сборщиков на смене и когда телефон последний раз выходил на связь. Названий, фамилий и товаров в карточке нет. Закрытые карточки удаляются через сутки.</p>
-        <p>Проверка чеков включается, только если работодатель войдёт в ФНС. Номер телефона и код из SMS уходят через сервер ПроПосылки в ФНС. Сервер хранит вход зашифрованным и показывает только две последние цифры номера. Строку из QR-кода чека сервер передаёт в ФНС и возвращает список покупок на телефон, у себя её не хранит.</p>
-        </details>
-      </div>
+      <div class="step"><p><b>Вставьте список из сообщения.</b> Приложение соберёт из него заказ.</p></div>
     </div>
   </section>
 
   <div class="cta">
     <div><h2>Попробуйте на ближайшей смене</h2><p>Первые 10 заказов в месяц бесплатно.</p></div>
-    <a class="btn main" href="proposilka.apk">Скачать APK · 196 КБ</a>
+    <a class="btn main" href="proposilka.apk">Скачать APK · 199 КБ</a>
   </div>
 </main>
 
 <footer class="wrap">
-  ПроПосылка Сборка 0.5.2-beta<br>
+  ПроПосылка Сборка 0.5.3-beta<br>
   Бета: экраны и правила ещё могут меняться.<br>
-  SHA-256 файла: <code>f6b20165ecb940823973133eae2a23a0d642fc2bc01b6a218a418869c63e9ff0</code>
+  SHA-256 файла: <code>1327e81fd7a702163ff25ed06d4bcfc6c6a1e58f52cbe38ea9e93f589e22a748</code><br>
+  <a id="data" href="policy.html">Политика конфиденциальности</a>
 </footer>
-<script>if(location.hash==="#data")document.querySelector("#data details").open=true</script>
 </body>
 </html>
+

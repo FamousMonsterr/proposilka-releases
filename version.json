@@ -1,14 +1,13 @@
 {
-  "versionCode": 57,
-  "versionName": "0.5.2-beta",
+  "versionCode": 58,
+  "versionName": "0.5.3-beta",
   "critical": false,
-  "sha256": "f6b20165ecb940823973133eae2a23a0d642fc2bc01b6a218a418869c63e9ff0",
+  "sha256": "1327e81fd7a702163ff25ed06d4bcfc6c6a1e58f52cbe38ea9e93f589e22a748",
   "notes": {
-    "new": [],
-    "improved": [
-      "Бета. Товары, пропавшие с сайта, остаются в каталоге с пометкой",
-      "Страница загрузки на коротком адресе и счётчик заходов по каналам"
+    "new": [
+      "Пакеты заказов и заявка на скидку"
     ],
+    "improved": [],
     "fixed": []
   }
 }
