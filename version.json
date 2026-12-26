@@ -1,12 +1,13 @@
 {
-  "versionCode": 60,
-  "versionName": "0.5.5-beta",
+  "versionCode": 61,
+  "versionName": "0.5.6-beta",
   "critical": false,
-  "sha256": "890a05fe4eb2bf0576869d00bb940301a124b7ebf569077082bf52c230165fc6",
+  "sha256": "89e7ee4f72b2d1b4e5c0b3120795ebd45c098e3af061b0fadecb78de8076791d",
   "notes": {
     "new": [],
     "improved": [
-      "Цены каталога с пробелом тысяч, названия без сущностей и пустой catalog.json"
+      "Работодатель прикладывает чек об оплате",
+      "Работодатель регистрируется по ИНН"
     ],
     "fixed": []
   }
