@@ -1,11 +1,13 @@
 {
-  "versionCode": 68,
-  "versionName": "0.5.13-beta",
+  "versionCode": 69,
+  "versionName": "0.5.14-beta",
   "critical": false,
-  "sha256": "cd7e65396dae6a60051733e7f6627ac94b1b47dac73329bb4ff1796e00c029e2",
+  "sha256": "8d98be02fb8c7b699da4411213caaaf5a285cc3280765993127777c8798ddaf3",
   "notes": {
     "new": [],
-    "improved": [],
+    "improved": [
+      "Работодатель входит в кабинет с сайта"
+    ],
     "fixed": []
   }
 }
