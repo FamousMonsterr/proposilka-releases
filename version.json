@@ -1,13 +1,13 @@
 {
-  "versionCode": 70,
-  "versionName": "0.5.15-beta",
+  "versionCode": 71,
+  "versionName": "0.5.16-beta",
   "critical": false,
-  "sha256": "dcb9d9d8e0c041d614209e6456fe214a8d254a57c7f84f16c19173d7f56434d4",
+  "sha256": "457356e15051e360d39dcb27309caf0fbd66344de8ddde3ee46997f5372afdc0",
   "notes": {
     "new": [],
     "improved": [],
     "fixed": [
-      "Ложный отказ сайта, повтор заявки, отмену оплаты и цвета страницы"
+      "CSV share, API 23 invite sheet, order clicks, and greeting receipts"
     ]
   }
 }
