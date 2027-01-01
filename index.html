@@ -81,8 +81,11 @@ section{padding:44px 0 0}
 .slim{margin-top:14px;background:#E6F5FD;background:var(--soft);border-radius:16px;padding:14px 18px;font-weight:700}
 #plans h3{margin:22px 0 0}
 .fine{color:#66768A;color:var(--muted);font-size:14px;margin-top:14px}
-.cta{margin:54px 0 0;background:#19AAEA;background:linear-gradient(135deg,#19AAEA,#0A6EA8);background:linear-gradient(135deg,var(--sky),var(--deep));color:#fff;border-radius:26px;padding:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.cta p{color:#EAF6FD}
+.ask{margin:54px 0 0;background:#fff;background:var(--card);border:1px solid #DDE5EE;border:1px solid var(--line);border-radius:26px;padding:28px}
+.ask p{margin:10px 0 0;color:#3C4A57;color:var(--ink2)}
+.ask .turn{margin-top:16px;color:#121A22;color:var(--ink)}
+.ask .btn{margin-top:18px;display:block;text-align:center}
+.ask .fine{margin-top:12px}
 footer{color:#66768A;color:var(--muted);font-size:14px;padding:26px 0 40px}
 footer code{font-size:12px;word-break:break-all}
 .grid.g2{grid-template-columns:repeat(2,1fr);margin-top:18px}
@@ -103,7 +106,7 @@ footer code{font-size:12px;word-break:break-all}
       <div class="links"><a href="#employer">Возможности</a><a href="#plans">Тарифы</a></div>
       <div class="auth">
         <a href="https://proposilka.vercel.app/cabinet/#login">Войти</a>
-        <a class="btn main" href="https://proposilka.vercel.app/cabinet/#register">Регистрация работодателя</a>
+        <a class="btn main" href="https://proposilka.vercel.app/reg">Регистрация работодателя</a>
       </div>
     </nav>
     <div class="hero">
@@ -114,7 +117,7 @@ footer code{font-size:12px;word-break:break-all}
           <a class="btn main" href="proposilka.apk" id="download">Скачать для Android</a>
           <a class="btn ghost" href="#plans">Тарифы</a>
         </div>
-        <p class="meta"><b>10 заказов в месяц бесплатно.</b> Для Android 6 и новее, 237 КБ</p>
+        <p class="meta"><b>10 заказов в месяц бесплатно.</b> Для Android 6 и новее, 239 КБ</p>
       </div>
       <div class="stage" aria-hidden="true">
         <span class="chip c1">Низ ×2</span>
@@ -165,9 +168,9 @@ footer code{font-size:12px;word-break:break-all}
     </div>
     <h3>Пакеты на 30 дней</h3>
     <div class="packs">
-      <div class="plan"><span class="name">45 заказов</span><span class="price">5 000 ₽</span><span class="what">≈ 111 ₽ за заказ</span><span class="save">выгода 25%</span><a class="btn blue" href="https://proposilka.vercel.app/cabinet/#register&amp;pack=5000">Оплатить</a></div>
-      <div class="plan best"><span class="name">95 заказов</span><span class="price">10 000 ₽</span><span class="what">≈ 105 ₽ за заказ</span><span class="save">выгода 30%</span><a class="btn blue" href="https://proposilka.vercel.app/cabinet/#register&amp;pack=10000">Оплатить</a></div>
-      <div class="plan"><span class="name">155 заказов</span><span class="price">15 000 ₽</span><span class="what">≈ 97 ₽ за заказ</span><span class="save">выгода 35%</span><a class="btn blue" href="https://proposilka.vercel.app/cabinet/#register&amp;pack=15000">Оплатить</a></div>
+      <div class="plan"><span class="name">45 заказов</span><span class="price">5 000 ₽</span><span class="what">≈ 111 ₽ за заказ</span><span class="save">выгода 25%</span><a class="btn blue" href="https://proposilka.vercel.app/reg">Зарегистрироваться</a></div>
+      <div class="plan best"><span class="name">95 заказов</span><span class="price">10 000 ₽</span><span class="what">≈ 105 ₽ за заказ</span><span class="save">выгода 30%</span><a class="btn blue" href="https://proposilka.vercel.app/reg">Зарегистрироваться</a></div>
+      <div class="plan"><span class="name">155 заказов</span><span class="price">15 000 ₽</span><span class="what">≈ 97 ₽ за заказ</span><span class="save">выгода 35%</span><a class="btn blue" href="https://proposilka.vercel.app/reg">Зарегистрироваться</a></div>
     </div>
     <p class="slim">Больше 200 заказов в месяц? Скидка 50% по заявке из приложения.</p>
     <p class="fine">Пакет действует 30 календарных дней сверх 10 бесплатных. Заказы сверх пакета — 150 ₽ или новый пакет. Сборщиков и телефонов может быть сколько угодно. В бете ограничение по числу заказов ещё не включено.</p>
@@ -182,16 +185,21 @@ footer code{font-size:12px;word-break:break-all}
     </div>
   </section>
 
-  <div class="cta">
-    <div><h2>Попробуйте на ближайшей смене</h2><p>Первые 10 заказов в месяц бесплатно.</p></div>
-    <a class="btn main" href="proposilka.apk">Скачать APK · 237 КБ</a>
-  </div>
+  <section class="ask" id="register-ask">
+    <h2>Не регистрируйтесь, если вам это не нужно</h2>
+    <p>Не нужно, если у вас один заказ за смену. Хватит списка на бумаге.</p>
+    <p>Не нужно, если с заказами справляется табличка в Excel.</p>
+    <p>Не нужно, если ждёте волшебную кнопку. По магазину всё равно ходит сборщик.</p>
+    <p class="turn"><b>А если заказы приходят сообщениями, сборщик проходит один и тот же зал по нескольку раз, а вы не видите, что уже собрано, это про вас.</b></p>
+    <a class="btn blue" href="https://proposilka.vercel.app/reg">Зарегистрироваться бесплатно</a>
+    <p class="fine">Карта не нужна. Сборщики не платят. Вы сборщик? <a href="proposilka.apk">Скачайте приложение</a> и возьмите код у работодателя.</p>
+  </section>
 </main>
 
 <footer class="wrap">
-  ПроПосылка Сборка 0.5.17-beta<br>
+  ПроПосылка Сборка 0.5.18-beta<br>
   Бета: экраны и правила ещё могут меняться.<br>
-  SHA-256 файла: <code>1985ba5c9ed69999e85534605b16baab1243c3d4e1669f5cd4c0ef45bca61ec6</code><br>
+  SHA-256 файла: <code>33c420d2e44d482332aa67e60589d9ac377efbc53f0a86512cee753930b932f2</code><br>
   <a id="data" href="policy.html">Политика конфиденциальности</a>
 </footer>
 </body>

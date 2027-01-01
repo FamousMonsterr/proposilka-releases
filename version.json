@@ -1,13 +1,13 @@
 {
-  "versionCode": 72,
-  "versionName": "0.5.17-beta",
+  "versionCode": 73,
+  "versionName": "0.5.18-beta",
   "critical": false,
-  "sha256": "1985ba5c9ed69999e85534605b16baab1243c3d4e1669f5cd4c0ef45bca61ec6",
+  "sha256": "33c420d2e44d482332aa67e60589d9ac377efbc53f0a86512cee753930b932f2",
   "notes": {
     "new": [],
-    "improved": [],
-    "fixed": [
-      "Правку названия сборщиком, завершение при конфликте и черновик"
-    ]
+    "improved": [
+      "Сразу видно, за что платить и когда можно не платить"
+    ],
+    "fixed": []
   }
 }
