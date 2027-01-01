@@ -1,13 +1,13 @@
 {
-  "versionCode": 69,
-  "versionName": "0.5.14-beta",
+  "versionCode": 70,
+  "versionName": "0.5.15-beta",
   "critical": false,
-  "sha256": "8d98be02fb8c7b699da4411213caaaf5a285cc3280765993127777c8798ddaf3",
+  "sha256": "dcb9d9d8e0c041d614209e6456fe214a8d254a57c7f84f16c19173d7f56434d4",
   "notes": {
     "new": [],
-    "improved": [
-      "Работодатель входит в кабинет с сайта"
-    ],
-    "fixed": []
+    "improved": [],
+    "fixed": [
+      "Ложный отказ сайта, повтор заявки, отмену оплаты и цвета страницы"
+    ]
   }
 }
